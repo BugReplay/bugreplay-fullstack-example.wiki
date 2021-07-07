@@ -1,7 +1,7 @@
 The main points you are going to need to set up are:
 
-* a callback url and secret
-* an API Key 
+* a **Callback URL** and a **secret**
+* an **API Key** 
 
 
 ## Callback URL and Secret 

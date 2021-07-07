@@ -5,6 +5,7 @@ The callback method is the entry point for BugReplay to reach your server code a
 
 ```javascript
 const SECRET = process.env.SECRET || "secret"
+var currentUUID = "";
 
 app.post('/callback', (req, res) => {
     let uuid = req.body.uuid

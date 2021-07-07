@@ -86,3 +86,26 @@ var raw = JSON.stringify({
   ]
 }
 ```
+
+3. If all goes well this is the kind of response to expect: 
+
+```json
+{
+  "success": "true",
+  "data": {
+    "data": {
+      "ok": {
+        "id": 18,
+        "timestamp": 1625655368523,
+        "type": "log",
+        "title": "sample log today",
+        "payload": "{\"a\":1,\"b\":\"a sample text\"}",
+        "uuid": "033e36dc-bb32-45b7-85c0-89f1dee11238",
+        "metadata": "{\"key\":100,\"key2\":\"bla bla bla\"}",
+        "origin": "my macbook pro"
+      }
+    },
+    "success": true
+  }
+}
+```

@@ -175,3 +175,18 @@ res = conn.getresponse()
 data = res.read()
 print(data.decode("utf-8"))
 ```
+
+## Java
+```java
+OkHttpClient client = new OkHttpClient().newBuilder()
+  .build();
+MediaType mediaType = MediaType.parse("application/json");
+RequestBody body = RequestBody.create(mediaType, "{\n    \"uuid\" : \"asdf-ghjk-zxcv-1234\",\n    \"type\" : \"log\",\n    \"payload\" : \"{\\\"a\\\":1,\\\"b\\\":\\\"a sample text\\\"}\",\n    \"level\": \"info\",\n    \"timestamp\" : 1622706694345,\n    \"metadata\":\"{\\\"metadataliveshere\\\":\\\"\\\"usefulmetadatahere\\\"}\",\n    \"title\" : \"sample log today\",\n    \"origin\":\"backend server #1\"\n}");
+Request request = new Request.Builder()
+  .url("https://dev-app.bugreplay.com//api/fullstack/v1/send")
+  .method("POST", body)
+  .addHeader("Authorization", "Bearer apikey")
+  .addHeader("Content-Type", "application/json")
+  .build();
+Response response = client.newCall(request).execute();
+```

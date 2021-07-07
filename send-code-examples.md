@@ -31,6 +31,40 @@ fetch("https://dev-app.bugreplay.com//api/fullstack/v1/send", requestOptions)
   .catch(error => console.log('error', error));
 ```
 
+Or
+
+```javascript
+var axios = require('axios');
+var data = JSON.stringify({
+  "uuid": "asdf-ghjk-zxcv-1234",
+  "type": "log",
+  "payload": "{\"a\":1,\"b\":\"a sample text\"}",
+  "level": "info",
+  "timestamp": 1622706694345,
+  "metadata": "{\"metadataliveshere\":\"\"usefulmetadatahere\"}",
+  "title": "sample log today",
+  "origin": "backend server #1"
+});
+
+var config = {
+  method: 'post',
+  url: 'https://dev-app.bugreplay.com//api/fullstack/v1/send',
+  headers: { 
+    'Authorization': 'Bearer apikey', 
+    'Content-Type': 'application/json', 
+  data : data
+};
+
+axios(config)
+.then(function (response) {
+  console.log(JSON.stringify(response.data));
+})
+.catch(function (error) {
+  console.log(error);
+});
+
+```
+
 ## Ruby
 ```ruby
 require "uri"

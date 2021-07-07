@@ -125,3 +125,5 @@ var raw = JSON.stringify({
   }
 }
 ```
+
+[Next: Code snippets in different languages](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send-code-examples)

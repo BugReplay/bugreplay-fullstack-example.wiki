@@ -28,3 +28,5 @@ Click on the "Add new key" button and name it accordingly e.g. "fullstack"
 ![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/adding-api-key.png)
 
 Next you can copy your API Key in order to use it with your fullstack setup. That's it.
+
+[Next coding your callback endpoint](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/callback)

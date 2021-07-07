@@ -149,3 +149,29 @@ task.resume()
 semaphore.wait()
 
 ```
+
+## Python
+```python
+import http.client
+import json
+
+conn = http.client.HTTPSConnection("dev-app.bugreplay.com")
+payload = json.dumps({
+  "uuid": "asdf-ghjk-zxcv-1234",
+  "type": "log",
+  "payload": "{\"a\":1,\"b\":\"a sample text\"}",
+  "level": "info",
+  "timestamp": 1622706694345,
+  "metadata": "{\"metadataliveshere\":\"\"usefulmetadatahere\"}",
+  "title": "sample log today",
+  "origin": "backend server #1"
+})
+headers = {
+  'Authorization': 'Bearer apikey',
+  'Content-Type': 'application/json'
+}
+conn.request("POST", "//api/fullstack/v1/send", payload, headers)
+res = conn.getresponse()
+data = res.read()
+print(data.decode("utf-8"))
+```

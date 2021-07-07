@@ -42,7 +42,7 @@ Wether you run things locally (you can use a .env file in the root of the projec
 SECRET=yoursupersecretsecret
 ```
 
-Optionally you could also change the PORT
+Optionally you could also change the PORT the node/express server runs on. You can point your callback here directly if you don't need to set up the demo app.
 
 ```
 PORT=8002

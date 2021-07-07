@@ -204,7 +204,7 @@ HttpResponse<String> response = Unirest.post("https://dev-app.bugreplay.com//api
 ```
 
 ## C#
-```
+```csharp
 var client = new RestClient("https://dev-app.bugreplay.com//api/fullstack/v1/send");
 client.Timeout = -1;
 var request = new RestRequest(Method.POST);

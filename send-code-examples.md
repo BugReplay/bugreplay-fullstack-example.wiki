@@ -202,3 +202,25 @@ HttpResponse<String> response = Unirest.post("https://dev-app.bugreplay.com//api
   .asString();
 
 ```
+
+## C#
+```
+var client = new RestClient("https://dev-app.bugreplay.com//api/fullstack/v1/send");
+client.Timeout = -1;
+var request = new RestRequest(Method.POST);
+request.AddHeader("Authorization", "Bearer apikey");
+request.AddHeader("Content-Type", "application/json");
+var body = @"{" + "\n" +
+@"    ""uuid"" : ""asdf-ghjk-zxcv-1234""," + "\n" +
+@"    ""type"" : ""log""," + "\n" +
+@"    ""payload"" : ""{\""a\"":1,\""b\"":\""a sample text\""}""," + "\n" +
+@"    ""level"": ""info""," + "\n" +
+@"    ""timestamp"" : 1622706694345," + "\n" +
+@"    ""metadata"":""{\""metadataliveshere\"":\""\""usefulmetadatahere\""}""," + "\n" +
+@"    ""title"" : ""sample log today""," + "\n" +
+@"    ""origin"":""backend server #1""" + "\n" +
+@"}";
+request.AddParameter("application/json", body,  ParameterType.RequestBody);
+IRestResponse response = client.Execute(request);
+Console.WriteLine(response.Content);
+```

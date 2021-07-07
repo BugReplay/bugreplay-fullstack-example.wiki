@@ -42,3 +42,8 @@ Wether you run things locally (you can use a .env file in the root of the projec
 SECRET=yoursupersecretsecret
 ```
 
+Optionally you could also change the PORT
+
+```
+PORT=8002
+```

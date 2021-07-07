@@ -5,3 +5,5 @@ Please log in to your online [BugReplay account](https://app.bugreplay.com) and 
 Next click on the FullStack tab
 
 ![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/setup-fullstack-callback.png)
+
+Here is where you set up your Callback URL (which must be reachable and point to your [Callback method](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/callback)) and a Secret of your choice. 

@@ -3,3 +3,4 @@
 3. [Setting up a Callback](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/callback)
 4. [How to send data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send)
 5. [Code examples for sending data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send-code-examples)
+6. [Using the demo app](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/demo-app)

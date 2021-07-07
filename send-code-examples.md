@@ -62,7 +62,7 @@ puts response.read_body
 
 ```
 
-## GO
+## Golang
 ```golang
 package main
 
@@ -114,4 +114,38 @@ func main() {
   }
   fmt.Println(string(body))
 }
+```
+
+## Swift
+```swift
+import Foundation
+#if canImport(FoundationNetworking)
+import FoundationNetworking
+#endif
+
+var semaphore = DispatchSemaphore (value: 0)
+
+let parameters = "{\n    \"uuid\" : \"asdf-ghjk-zxcv-1234\",\n    \"type\" : \"log\",\n    \"payload\" : \"{\\\"a\\\":1,\\\"b\\\":\\\"a sample text\\\"}\",\n    \"level\": \"info\",\n    \"timestamp\" : 1622706694345,\n    \"metadata\":\"{\\\"metadataliveshere\\\":\\\"\\\"usefulmetadatahere\\\"}\",\n    \"title\" : \"sample log today\",\n    \"origin\":\"backend server #1\"\n}"
+let postData = parameters.data(using: .utf8)
+
+var request = URLRequest(url: URL(string: "https://dev-app.bugreplay.com//api/fullstack/v1/send")!,timeoutInterval: Double.infinity)
+request.addValue("Bearer apikey", forHTTPHeaderField: "Authorization")
+request.addValue("application/json", forHTTPHeaderField: "Content-Type")
+
+request.httpMethod = "POST"
+request.httpBody = postData
+
+let task = URLSession.shared.dataTask(with: request) { data, response, error in 
+  guard let data = data else {
+    print(String(describing: error))
+    semaphore.signal()
+    return
+  }
+  print(String(data: data, encoding: .utf8)!)
+  semaphore.signal()
+}
+
+task.resume()
+semaphore.wait()
+
 ```

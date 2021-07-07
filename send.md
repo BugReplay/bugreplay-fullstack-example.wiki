@@ -87,7 +87,21 @@ var raw = JSON.stringify({
 }
 ```
 
-3. If all goes well this is the kind of response to expect: 
+3. Validation errors will be shown like this. e.g. here we're sending "something" as type instead of "log" or "exception":
+
+```json
+{
+  "success": "false",
+  "error": [
+    {
+      "code": 1064,
+      "error_name": "JSONFormatError",
+      "message": "Type must be 'log' or 'exception'"
+    }
+  ]
+}
+```
+4. Finally, if all goes well this is the kind of response to expect: 
 
 ```json
 {

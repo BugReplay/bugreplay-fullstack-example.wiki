@@ -41,3 +41,17 @@ fetch("https://dev-app.bugreplay.com//api/fullstack/v1/send", requestOptions)
 
 ## The JSON request body
 
+Let's have a better look at what can be sent in the JSON request body:
+
+```javascript 
+var raw = JSON.stringify({
+  "uuid": "123456",
+  "type": "log",
+  "payload": "{\"a\":1,\"b\":\"a sample text\"}",
+  "level": "info",
+  "timestamp": 1622706694345,
+  "metadata": "{\"metadataliveshere\":\"\"blabla\"}",
+  "title": "sample exception today",
+  "origin": "Fabio's Macbook Pro 16"
+});
+```

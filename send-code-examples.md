@@ -30,3 +30,34 @@ fetch("https://dev-app.bugreplay.com//api/fullstack/v1/send", requestOptions)
   .then(result => console.log(result))
   .catch(error => console.log('error', error));
 ```
+
+## Ruby
+```ruby
+require "uri"
+require "json"
+require "net/http"
+
+url = URI("https://dev-app.bugreplay.com//api/fullstack/v1/send")
+
+https = Net::HTTP.new(url.host, url.port)
+https.use_ssl = true
+
+request = Net::HTTP::Post.new(url)
+request["Authorization"] = "Bearer apikey"
+request["Content-Type"] = "application/json"
+
+request.body = JSON.dump({
+  "uuid": "asdf-ghjk-zxcv-1234",
+  "type": "log",
+  "payload": "{\"a\":1,\"b\":\"a sample text\"}",
+  "level": "info",
+  "timestamp": 1622706694345,
+  "metadata": "{\"metadataliveshere\":\"\"usefulmetadatahere\"}",
+  "title": "sample log today",
+  "origin": "backend server #1"
+})
+
+response = https.request(request)
+puts response.read_body
+
+```

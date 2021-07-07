@@ -11,19 +11,18 @@ An example of a call with javascript might be as follows:
 
 ```javascript 
 var myHeaders = new Headers();
-myHeaders.append("Authorization", "Bearer JVyzOycvuMduYV2I2S6qZx5fkW9wck0boYhOl+VnNiE=");
+myHeaders.append("Authorization", "Bearer **YourBugReplayAPIKEy**");
 myHeaders.append("Content-Type", "application/json");
-myHeaders.append("Cookie", "integration_session=MTYyNTEzMzc4N3xOd3dBTkU4M1JrZE1NMDh6U3pKSU1rOVBVVkphVUUwelUxSlJORVpSUkUxSFRFUkVSRUZIVWpkWVNqZElRMFpJU2xCVVZsQkhNMUU9fCZ2ulPJOpCYHXzPKTSucP0DfX7pQ2Ihnf_EcVwlxKOm");
 
 var raw = JSON.stringify({
-  "uuid": "123456",
+  "uuid": "asdf-ghjk-klzx-1234",
   "type": "log",
-  "payload": "{\"a\":1,\"b\":\"a sample text\"}",
+  "payload": "{\"a\":1,\"b\":\"a sample log text\"}",
   "level": "info",
   "timestamp": 1622706694345,
-  "metadata": "{\"metadataliveshere\":\"\"blabla\"}",
-  "title": "sample exception today",
-  "origin": "Fabio's Macbook Pro 16"
+  "metadata": "{\"anything_useful\":\"\"can be added here\"}",
+  "title": "sample log today",
+  "origin": "Wonderful Linux Server #2"
 });
 
 var requestOptions = {
@@ -45,13 +44,13 @@ Let's have a better look at what can be sent in the JSON request body:
 
 ```javascript 
 var raw = JSON.stringify({
-  "uuid": "123456",
+  "uuid": "asdf-ghjk-klzx-1234",
   "type": "log",
-  "payload": "{\"a\":1,\"b\":\"a sample text\"}",
+  "payload": "{\"a\":1,\"b\":\"a sample log text\"}",
   "level": "info",
   "timestamp": 1622706694345,
-  "metadata": "{\"metadataliveshere\":\"\"blabla\"}",
-  "title": "sample exception today",
-  "origin": "Fabio's Macbook Pro 16"
+  "metadata": "{\"anything_useful\":\"\"can be added here\"}",
+  "title": "sample log today",
+  "origin": "Wonderful Linux Server #2"
 });
 ```

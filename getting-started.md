@@ -21,3 +21,4 @@ if you need the react frontend to test your calls
 
 The code you are looking for is most probably in **/index.js** which has an example of both the "callback" and "send" methods you are going to need to implement on your own backend. The provided examples are in javascript but more code samples are provided in the documentation.
  
+[Next: Setting up your BugReplay account](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/online-setup)

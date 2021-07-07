@@ -5,3 +5,4 @@
 * [Setting up a Callback](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/callback)
 * [How to send data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send)
 * [Code examples for sending data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send-code-examples)
+* [How to use the demo app](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/demo-app)

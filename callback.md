@@ -26,6 +26,6 @@ app.post('/callback', (req, res) => {
 });
 ```
 
-your currentUUID var will be then used to send data during the BugReplay extension recording. 
+N.B. in this example your **currentUUID** var will be then used to send data during the BugReplay extension recording. 
 
 [Next: How to send data to the FullStack api](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send)

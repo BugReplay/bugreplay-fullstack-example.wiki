@@ -27,3 +27,18 @@ and then deploy e.g. (heroku)
 git push heroku main
 ```
 the package will run as expected since express will be serving the react demo app as a static page.
+
+The demo app looks like this:
+
+![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/demo-app.png)
+
+You can simply paste in your API Key and it will stick around until you need it. 
+
+## Environment variables
+
+Wether you run things locally (you can use a .env file in the root of the project) or an online deployment service you're going to need an environment variable to store your SECRET e.g. 
+
+```
+SECRET=yoursupersecretsecret
+```
+

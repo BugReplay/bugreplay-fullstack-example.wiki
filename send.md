@@ -54,3 +54,35 @@ var raw = JSON.stringify({
   "origin": "Wonderful Linux Server #2"
 });
 ```
+
+## The JSON response body
+
+1. If there is no recording running on the web extension or the callback method with the uuid somehow failed the "send" call will return this:
+
+```json
+{
+  "success": "false",
+  "error": [
+    {
+      "code": 1063,
+      "error_name": "ErrFullStackAPINoRecording",
+      "message": "No active recording found. Discarding request."
+    }
+  ]
+}
+```
+
+2. If the api key is invalid or you are logged in with a different account while recording the "send" call will return this:
+
+```json
+{
+  "success": "false",
+  "error": [
+    {
+      "code": 1010,
+      "error_name": "ErrUserNotLoggedIn",
+      "message": "User is not logged in!"
+    }
+  ]
+}
+```

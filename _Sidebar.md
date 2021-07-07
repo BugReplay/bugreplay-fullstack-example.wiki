@@ -1,5 +1,5 @@
 1. [Getting Started](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/getting-started)
-2. [Setting up a Callback](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/callback)
+2. [Setting up your BugReplay account](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/online-setup)
 3. [How to send data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send)
 4. [Code examples for sending data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send-code-examples)
-5. [Setting up your BugReplay account](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/online-setup)
+5. [Setting up a Callback](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/callback)

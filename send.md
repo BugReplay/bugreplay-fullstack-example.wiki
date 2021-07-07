@@ -2,7 +2,7 @@
 
 The "Send" method is the core way of communicating with the BugReplay full stack API. Basically this will allow you to send any payload from the server side code of the app you are recording with the BugReplay web extension. This will give you not only and idea of what happens on the frontend, but will also allow you to send specific data from the backend and it will be displayed back in sync with the video on your BugReplay report video. 
 
-The send method will be in **POST** to the following endpoint: _**https://app.bugreplay.com/api/fullstack/v1/send**_ with a content type of **application/json** and an Authorization header of type 'Bearer yourapikey' where apikey is obviously your BugReplay fullstack api key.
+The send method will be in **POST** to the following endpoint: _**https://app.bugreplay.com/api/fullstack/v1/send**_ with a content type of **application/json** and an **Authorization** header of type '**Bearer yourapikey**' where apikey is obviously your BugReplay fullstack api key.
 
 The send method can be of two main types: a **log** or a **stacktrace**. In either case the payload you decide to send will be a string. It can be any content, raw, xml, json. If it's JSON we'll make sure to display a nice tree in the report video player though, so that might be good to know. The two fields in the request body's JSON for this kind of payload are:
 

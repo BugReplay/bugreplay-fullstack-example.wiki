@@ -4,7 +4,7 @@ The "Send" method is the core way of communicating with the BugReplay full stack
 
 You can place the send call in any backend method that will be triggered during the recording of your web app. During a BugReplay extension recording, if you have Fullstack enabled, there will be a key in the Header called br-recording-uuid. That uuid you need to send along in the "send" method on the BugReplay Fullstack API.
 
-The send method will be in **POST** to the following endpoint: _**https://app.bugreplay.com/api/fullstack/v1/send**_ with a content type of **application/json** and an **Authorization** header of type '**Bearer apikey**' where apikey is obviously your BugReplay fullstack api key.
+The send method will be in **POST** to the following endpoint: _**https://app.bugreplay.com/api/fullstack/v1/send**_ with a content type of **application/json** and an **Authorization** header of type '**Bearer apikey**' where apikey is your BugReplay fullstack api key.
 
 The send method can be of two main types: a **log** or a **stacktrace**. In either case the payload you decide to send will be a string. It can be any content, raw, xml, json. If it's JSON we'll make sure to display a nice tree in the report video player though, so that might be good to know. The two fields in the request body's JSON for this kind of payload are:
 

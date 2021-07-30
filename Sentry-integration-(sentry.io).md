@@ -56,3 +56,14 @@ Then when you call Sentry also make sure to grab the Bugreplay recording from th
         transaction.finish();
     }
 ```
+
+The really important line in order to sync the BugReplay recording and your Sentry data is the one that goes: 
+
+```javascript
+    Sentry.setTag("bugreplay-recording-uuid", brHeader);
+```
+
+## Displaying the Sentry data from your BugReplay report video
+
+Once you have made a BugReplay recording of your backend with the correct Sentry calls, including the one where you send along the BugReplay recording header, you will see a tab called "Integrations" and there will be a link to your Sentry account with a custom search query that includes the tag you created with the bugreplay-recording-uuid for the specific report recording you are looking at. So you'll conveniently only see the sentry data pertaining to your recording. 
+

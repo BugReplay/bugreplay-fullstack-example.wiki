@@ -1,3 +1,5 @@
+## Setting up your BugReplay account Integration with Sentry
+
 Along with BugReplay Fullstack come some third party integrations to make your life easier if you're already using those tools actively in your workflow. 
 
 To integrate your Sentry account please make sure you have the Fullstack Addon on the BugReplay account you're using. Then go to the Integrations link on the left.
@@ -11,3 +13,41 @@ Once on the Integrations page locate "Sentry" and click on the "Add" button. A f
 What you need to insert there are your sentry Organization Slug (which you can find in your Organization Settings on Sentry) and the Project you want to use (in Sentry click on Projects, select your project and you'll find the Project ID in your URL like this: https://sentry.io/organizations/bugreplay-md/projects/bugreplay-md/?project=5879121 , N.B. Your organization slug is also in the URL)
 
 Then click on "Save" to add the Sentry data to your BugReplay account. 
+
+## Using BugReplay with Sentry in your code
+
+`const Sentry = require("@sentry/node");`
+
+Then when you call Sentry also make sure to grab the Bugreplay recording from the Header and send it along to Sentry as a tag:
+
+` var brHeader = req.header('bugreplay-recording-uuid')
+    if (!brHeader) {
+        return res.json({
+            "success": "false",
+            "error": "No BugReplay-Recording-UUID, doing nothing"
+        })
+    }
+
+    Sentry.init({
+        dsn: SENTRY_DSN,
+
+        // Set tracesSampleRate to 1.0 to capture 100%
+        // of transactions for performance monitoring.
+        // We recommend adjusting this value in production
+        tracesSampleRate: 1.0,
+    });
+
+    const transaction = Sentry.startTransaction({
+        op: "test",
+        name: "My First Test Transaction",
+    });
+
+    try {
+        bugreplay_foo();
+    } catch (e) {
+        Sentry.setTag("bugreplay-recording-uuid", brHeader);
+        Sentry.captureException(e);
+    } finally {
+        console.log("Finishing transaction")
+        transaction.finish();
+    }`

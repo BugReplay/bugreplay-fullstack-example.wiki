@@ -67,3 +67,4 @@ The really important line in order to sync the BugReplay recording and your Sent
 
 Once you have made a BugReplay recording of your backend with the correct Sentry calls, including the one where you send along the BugReplay recording header, you will see a tab called "Integrations" and there will be a link to your Sentry account with a custom search query that includes the tag you created with the bugreplay-recording-uuid for the specific report recording you are looking at. So you'll conveniently only see the sentry data pertaining to your recording. 
 
+![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/sentry_videoplayer.png)

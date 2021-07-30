@@ -20,7 +20,8 @@ Then click on "Save" to add the Sentry data to your BugReplay account.
 
 Then when you call Sentry also make sure to grab the Bugreplay recording from the Header and send it along to Sentry as a tag:
 
-` var brHeader = req.header('bugreplay-recording-uuid')
+```javascript
+ var brHeader = req.header('bugreplay-recording-uuid')
     if (!brHeader) {
         return res.json({
             "success": "false",
@@ -50,4 +51,5 @@ Then when you call Sentry also make sure to grab the Bugreplay recording from th
     } finally {
         console.log("Finishing transaction")
         transaction.finish();
-    }`
+    }
+```

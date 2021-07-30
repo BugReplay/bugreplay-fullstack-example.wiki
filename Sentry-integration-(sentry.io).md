@@ -16,7 +16,10 @@ Then click on "Save" to add the Sentry data to your BugReplay account.
 
 ## Using BugReplay with Sentry in your code
 
-`const Sentry = require("@sentry/node");`
+```javascript
+const Sentry = require("@sentry/node");
+const SENTRY_DSN = process.env.SENTRY_DSN || ''; // Your Sentry DSN string
+```
 
 Then when you call Sentry also make sure to grab the Bugreplay recording from the Header and send it along to Sentry as a tag:
 

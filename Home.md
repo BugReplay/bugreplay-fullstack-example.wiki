@@ -5,3 +5,4 @@
 * [How to send data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send)
 * [Code examples for sending data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send-code-examples)
 * [How to use the demo app](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/demo-app)
+* [Sentry Integration](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/Sentry-integration-(sentry.io))

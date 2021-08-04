@@ -37,3 +37,10 @@ And then you can simply log and make sure that the brHeader value is in the log 
 console.log("[" + brHeader + "] This is a sample line that will be shown on Papertrail from your app")
 ```
 
+### Displaying the Papertrail data from your BugReplay report video
+
+Once you have made a BugReplay recording of your backend with the correct Papertrail logs, where you made sure to send along the BugReplay recording header, you will see a tab called "Papertrail" and there will be a link to your Papertrail account with a custom search query that includes the tag you created with the bugreplay-recording-uuid for the specific report recording you are looking at. So you'll conveniently only see the papertrail log lines pertaining to your recording.
+
+![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/papertrail_videoplayer.png)
+
+Which will open a tab directly to your filtered data on Papertrail

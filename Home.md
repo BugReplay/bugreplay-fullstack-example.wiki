@@ -6,3 +6,4 @@
 * [Code examples for sending data](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/send-code-examples)
 * [How to use the demo app](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/demo-app)
 * [Sentry Integration](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/Sentry-integration-(sentry.io))
+* [Papertrail integration](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/Papertrail-integration)

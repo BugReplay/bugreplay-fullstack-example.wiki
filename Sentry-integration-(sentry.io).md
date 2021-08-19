@@ -63,6 +63,76 @@ The really important line in order to sync the BugReplay recording and your Sent
     Sentry.setTag("bugreplay-recording-uuid", brHeader);
 ```
 
+### Using Sentry with Express
+
+In order to handle errors in your express app you first of all need to set the error handlers. By default, errorHandler will capture only errors with a status code of 500 or higher. If you want to change it, provide it with the shouldHandleError callback, which accepts middleware errors as its argument and decides, whether an error should be sent or not, by returning an appropriate boolean value.
+
+```javascript
+app.use(
+  Sentry.Handlers.errorHandler({
+    shouldHandleError(error) {
+      // Capture all 404 and 500 errors
+      if (error.status === 404 || error.status === 500) {
+        return true;
+      }
+      return false;
+    },
+  })
+);
+```
+
+### Sentry Middleware Code (Typescript)
+
+```typescript
+import * as http from 'http';
+import * as Sentry from '@sentry/node';
+ 
+interface MiddlewareError extends Error {
+ status?: number | string;
+ statusCode?: number | string;
+ status_code?: number | string;
+ output?: {
+   statusCode?: number | string;
+ };
+}
+ 
+/**
+* The code below MUST be declared as a function, not closure,
+* otherwise Express will fail to execute this handler
+*
+* Important: should have 4 params, even if they are not used
+*
+* This will extract the BugReplay fullstack header and then call the default sentry middleware
+*/
+function sentryErrorMiddleware(
+ e: MiddlewareError,
+ req: http.IncomingMessage,
+ res: http.ServerResponse,
+ next: (error: MiddlewareError) => void
+) {
+ const brHeader = req.headers['bugreplay-recording-uuid'] as string;
+ const sentryErrorHandler = Sentry.Handlers.errorHandler({
+   shouldHandleError(error: MiddlewareError) {
+     if (error.status >= 500) {
+       if (brHeader) {
+         Sentry.setTag('bugreplay-recording-uuid', brHeader);
+       }
+       return true;
+     }
+ 
+     return false;
+   }
+ });
+ sentryErrorHandler(e, req, res, (error: MiddlewareError) => {
+   // Reset the tag to not reuse it elsewhere
+   Sentry.setTag('bugreplay-recording-uuid', '');
+   next(error);
+ });
+}
+ 
+export default sentryErrorMiddleware;
+```
+
 ## Displaying the Sentry data from your BugReplay report video
 
 Once you have made a BugReplay recording of your backend with the correct Sentry calls, including the one where you send along the BugReplay recording header, you will see a tab called "Integrations" and there will be a link to your Sentry account with a custom search query that includes the tag you created with the bugreplay-recording-uuid for the specific report recording you are looking at. So you'll conveniently only see the sentry data pertaining to your recording. 

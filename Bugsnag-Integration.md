@@ -21,8 +21,11 @@ if you have fullstack enabled and are recording a bugreplay report on your own s
 Now make sure to initialize Bugsnag like this:
 
 First you need to get the **bugreplay-recording-uuid** from the request header like this (app is the express instance):
+N.B. The BUGSNAG_API_KEY constant is an environment variable you need to set, or you could just give it your bugsnag_api_key value directly. 
 
 ```javascript
+const BUGSNAG_API_KEY = process.env.BUGSNAG_API_KEY || '';
+
 var Bugsnag = require('@bugsnag/js')
 var BugsnagPluginExpress = require('@bugsnag/plugin-express')
 Bugsnag.start({

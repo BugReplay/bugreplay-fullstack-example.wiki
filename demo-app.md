@@ -14,6 +14,11 @@ npm run start-demo
 
 to run the frontend site (by default on localhost:3003)
 
+if you're having trouble running it on windows you can explicitly set the port in the npm command for "start-demo" and make it look like this:
+
+```
+set PORT=3003 && react-scripts start
+```
 In order to get a deployable package simply run:
 
 ``` 

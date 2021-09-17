@@ -8,7 +8,7 @@ To integrate your Bugsnat account please make sure you have the Fullstack Addon 
 
 Once on the Integrations page locate "Bugsnag" and click on the "Add" button. A form will b e shown like this:
 
-![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/papertrail_integration_form.png)
+![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/bugsnag_integration_form.png)
 
 Please insert your company and project in the form.
 

@@ -6,3 +6,4 @@
 6. [Using the demo app](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/demo-app)
 7. [Sentry integration](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/Sentry-integration-(sentry.io))
 8. [Papertrail integration](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/Papertrail-integration)
+9. [Bugsnag integration](https://github.com/BugReplay/bugreplay-fullstack-example/wiki/Bugsnag-Integration)

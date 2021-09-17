@@ -12,7 +12,7 @@ Once on the Integrations page locate "Bugsnag" and click on the "Add" button. A 
 
 Please insert your company and project in the form.
 
-Then click on "Save" to add the Bugsnag integration to your BugReplay account.
+Then click on "Save" to add the Bugsnag integration to your BugReplay account. Of course you need to be signed in to your Bugsnag account in your browser for this to fully work.
 
 ### Using BugReplay with Bugsnag in your code
 

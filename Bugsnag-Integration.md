@@ -59,6 +59,6 @@ Bugsnag.notify(new Error("[" + brHeader + "] This is a sample error that should 
 
 Once you have made a BugReplay recording of your backend with the correct Bugsnag entries, where you made sure to send along the BugReplay recording header, you will see a tab called "Bugsnag" and there will be a link to your Bugsnag account with a custom search query that includes the tag you created with the bugreplay-recording-uuid for the specific report recording you are looking at. So you'll conveniently only see the bugsnag dashboard entries pertaining to your recording.
 
-![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/papertrail_videoplayer.png)
+![](https://github.com/BugReplay/bugreplay-fullstack-example/blob/main/documentation/bugsnag_videoplayer.png)
 
 Which will open a tab directly to your filtered data on Bugsnag

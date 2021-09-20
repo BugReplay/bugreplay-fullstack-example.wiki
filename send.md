@@ -69,7 +69,7 @@ var raw = JSON.stringify({
   "error": [
     {
       "error_name": "",
-      "message": "No active recording found. Discarding request."
+      "message": "No BugReplay-Recording-UUID, doing nothing"
     }
   ]
 }

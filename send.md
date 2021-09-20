@@ -68,8 +68,7 @@ var raw = JSON.stringify({
   "success": "false",
   "error": [
     {
-      "code": 1063,
-      "error_name": "ErrFullStackAPINoRecording",
+      "error_name": "",
       "message": "No active recording found. Discarding request."
     }
   ]
@@ -83,7 +82,6 @@ var raw = JSON.stringify({
   "success": "false",
   "error": [
     {
-      "code": 1010,
       "error_name": "ErrUserNotLoggedIn",
       "message": "User is not logged in!"
     }
@@ -98,8 +96,7 @@ var raw = JSON.stringify({
   "success": "false",
   "error": [
     {
-      "code": 1064,
-      "error_name": "JSONFormatError",
+      "error_name": "",
       "message": "Type must be 'log' or 'exception'"
     }
   ]

@@ -36,7 +36,7 @@ var requestOptions = {
   redirect: 'follow'
 };
 
-fetch("https://dev-app.bugreplay.com//api/fullstack/v1/send", requestOptions)
+fetch("https://app.bugreplay.com//api/fullstack/v1/send", requestOptions)
   .then(response => response.text())
   .then(result => console.log(result))
   .catch(error => console.log('error', error));

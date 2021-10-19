@@ -25,7 +25,7 @@ var requestOptions = {
   redirect: 'follow'
 };
 
-fetch("https://dev-app.bugreplay.com//api/fullstack/v1/send", requestOptions)
+fetch("https://app.bugreplay.com//api/fullstack/v1/send", requestOptions)
   .then(response => response.text())
   .then(result => console.log(result))
   .catch(error => console.log('error', error));
@@ -48,7 +48,7 @@ var data = JSON.stringify({
 
 var config = {
   method: 'post',
-  url: 'https://dev-app.bugreplay.com//api/fullstack/v1/send',
+  url: 'https://app.bugreplay.com//api/fullstack/v1/send',
   headers: { 
     'Authorization': 'Bearer apikey', 
     'Content-Type': 'application/json', 
@@ -71,7 +71,7 @@ require "uri"
 require "json"
 require "net/http"
 
-url = URI("https://dev-app.bugreplay.com//api/fullstack/v1/send")
+url = URI("https://app.bugreplay.com//api/fullstack/v1/send")
 
 https = Net::HTTP.new(url.host, url.port)
 https.use_ssl = true
@@ -109,7 +109,7 @@ import (
 
 func main() {
 
-  url := "https://dev-app.bugreplay.com//api/fullstack/v1/send"
+  url := "https://app.bugreplay.com//api/fullstack/v1/send"
   method := "POST"
 
   payload := strings.NewReader(`{
@@ -162,7 +162,7 @@ var semaphore = DispatchSemaphore (value: 0)
 let parameters = "{\n    \"uuid\" : \"asdf-ghjk-zxcv-1234\",\n    \"type\" : \"log\",\n    \"payload\" : \"{\\\"a\\\":1,\\\"b\\\":\\\"a sample text\\\"}\",\n    \"level\": \"info\",\n    \"timestamp\" : 1622706694345,\n    \"metadata\":\"{\\\"metadataliveshere\\\":\\\"\\\"usefulmetadatahere\\\"}\",\n    \"title\" : \"sample log today\",\n    \"origin\":\"backend server #1\"\n}"
 let postData = parameters.data(using: .utf8)
 
-var request = URLRequest(url: URL(string: "https://dev-app.bugreplay.com//api/fullstack/v1/send")!,timeoutInterval: Double.infinity)
+var request = URLRequest(url: URL(string: "https://app.bugreplay.com//api/fullstack/v1/send")!,timeoutInterval: Double.infinity)
 request.addValue("Bearer apikey", forHTTPHeaderField: "Authorization")
 request.addValue("application/json", forHTTPHeaderField: "Content-Type")
 
@@ -189,7 +189,7 @@ semaphore.wait()
 import http.client
 import json
 
-conn = http.client.HTTPSConnection("dev-app.bugreplay.com")
+conn = http.client.HTTPSConnection("app.bugreplay.com")
 payload = json.dumps({
   "uuid": "asdf-ghjk-zxcv-1234",
   "type": "log",
@@ -217,7 +217,7 @@ OkHttpClient client = new OkHttpClient().newBuilder()
 MediaType mediaType = MediaType.parse("application/json");
 RequestBody body = RequestBody.create(mediaType, "{\n    \"uuid\" : \"asdf-ghjk-zxcv-1234\",\n    \"type\" : \"log\",\n    \"payload\" : \"{\\\"a\\\":1,\\\"b\\\":\\\"a sample text\\\"}\",\n    \"level\": \"info\",\n    \"timestamp\" : 1622706694345,\n    \"metadata\":\"{\\\"metadataliveshere\\\":\\\"\\\"usefulmetadatahere\\\"}\",\n    \"title\" : \"sample log today\",\n    \"origin\":\"backend server #1\"\n}");
 Request request = new Request.Builder()
-  .url("https://dev-app.bugreplay.com//api/fullstack/v1/send")
+  .url("https://app.bugreplay.com//api/fullstack/v1/send")
   .method("POST", body)
   .addHeader("Authorization", "Bearer apikey")
   .addHeader("Content-Type", "application/json")
@@ -229,7 +229,7 @@ Or
 
 ```java
 Unirest.setTimeouts(0, 0);
-HttpResponse<String> response = Unirest.post("https://dev-app.bugreplay.com//api/fullstack/v1/send")
+HttpResponse<String> response = Unirest.post("https://app.bugreplay.com//api/fullstack/v1/send")
   .header("Authorization", "Bearer apikey")
   .header("Content-Type", "application/json")
   .body("{\n    \"uuid\" : \"asdf-ghjk-zxcv-1234\",\n    \"type\" : \"log\",\n    \"payload\" : \"{\\\"a\\\":1,\\\"b\\\":\\\"a sample text\\\"}\",\n    \"level\": \"info\",\n    \"timestamp\" : 1622706694345,\n    \"metadata\":\"{\\\"metadataliveshere\\\":\\\"\\\"usefulmetadatahere\\\"}\",\n    \"title\" : \"sample log today\",\n    \"origin\":\"backend server #1\"\n}")
@@ -239,7 +239,7 @@ HttpResponse<String> response = Unirest.post("https://dev-app.bugreplay.com//api
 
 ## C#
 ```csharp
-var client = new RestClient("https://dev-app.bugreplay.com//api/fullstack/v1/send");
+var client = new RestClient("https://app.bugreplay.com//api/fullstack/v1/send");
 client.Timeout = -1;
 var request = new RestRequest(Method.POST);
 request.AddHeader("Authorization", "Bearer apikey");

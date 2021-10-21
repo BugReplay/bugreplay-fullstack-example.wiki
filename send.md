@@ -42,6 +42,8 @@ fetch("https://app.bugreplay.com//api/fullstack/v1/send", requestOptions)
   .catch(error => console.log('error', error));
 ```
 
+N.B. The timestamp object is a unix milliseconds so it will be the result of something like new Date() in JS, in any other language please make sure to send a unix timestamp (UTC) as integer. 
+
 ## The JSON request body
 
 Let's have a better look at what can be sent in the JSON request body:

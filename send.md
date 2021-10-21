@@ -42,7 +42,8 @@ fetch("https://app.bugreplay.com//api/fullstack/v1/send", requestOptions)
   .catch(error => console.log('error', error));
 ```
 
-N.B. The timestamp object is a unix milliseconds and as thus is completely timezone agnostic. It would be the result of something like 
+N.B. The **timestamp** is a **unix milliseconds** and as thus is completely timezone agnostic. It would be the result of something like 
+
 ```javascript
 new Date()
 ```

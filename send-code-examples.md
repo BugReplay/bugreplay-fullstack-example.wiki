@@ -250,7 +250,7 @@ var body = @"{" + "\n" +
 @"    ""type"" : ""log""," + "\n" +
 @"    ""payload"" : ""{\""a\"":1,\""b\"":\""a sample text\""}""," + "\n" +
 @"    ""level"": ""info""," + "\n" +
-@"    ""timestamp"" : 1622706694345," + "\n" +
+@"    ""timestamp"" :  DateTimeOffset.Now.ToUnixTimeMilliseconds()," + "\n" +
 @"    ""metadata"":""{\""metadataliveshere\"":\""\""usefulmetadatahere\""}""," + "\n" +
 @"    ""title"" : ""sample log today""," + "\n" +
 @"    ""origin"":""backend server #1""" + "\n" +

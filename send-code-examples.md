@@ -12,7 +12,7 @@ var raw = JSON.stringify({
   "type": "log",
   "payload": "{\"a\":1,\"b\":\"a sample text\"}",
   "level": "info",
-  "timestamp": 1622706694345,
+  "timestamp": new Date(),
   "metadata": "{\"metadataliveshere\":\"\"usefulmetadatahere\"}",
   "title": "sample log today",
   "origin": "backend server #1"
@@ -40,7 +40,7 @@ var data = JSON.stringify({
   "type": "log",
   "payload": "{\"a\":1,\"b\":\"a sample text\"}",
   "level": "info",
-  "timestamp": 1622706694345,
+  "timestamp": new Date(),
   "metadata": "{\"metadataliveshere\":\"\"usefulmetadatahere\"}",
   "title": "sample log today",
   "origin": "backend server #1"
@@ -85,7 +85,7 @@ request.body = JSON.dump({
   "type": "log",
   "payload": "{\"a\":1,\"b\":\"a sample text\"}",
   "level": "info",
-  "timestamp": 1622706694345,
+  "timestamp": (Time.now.to_f * 1000).to_i,
   "metadata": "{\"metadataliveshere\":\"\"usefulmetadatahere\"}",
   "title": "sample log today",
   "origin": "backend server #1"
@@ -117,7 +117,7 @@ func main() {
     "type" : "log",
     "payload" : "{\"a\":1,\"b\":\"a sample text\"}",
     "level": "info",
-    "timestamp" : 1622706694345,
+    "timestamp" : time.Now().UnixMilli(),
     "metadata":"{\"metadataliveshere\":\"\"usefulmetadatahere\"}",
     "title" : "sample log today",
     "origin":"backend server #1"
@@ -195,7 +195,7 @@ payload = json.dumps({
   "type": "log",
   "payload": "{\"a\":1,\"b\":\"a sample text\"}",
   "level": "info",
-  "timestamp": 1622706694345,
+  "timestamp": int(round(time.time() * 1000)),
   "metadata": "{\"metadataliveshere\":\"\"usefulmetadatahere\"}",
   "title": "sample log today",
   "origin": "backend server #1"
